@@ -85,9 +85,9 @@ For VAAPI give the container the GPU: `--device /dev/dri:/dev/dri --group-add <g
 render group>`. Without it the image encodes with x264, which at 640×480 is a small load.
 ErsatzTV encodes the channel again in its own profile either way.
 
-What it costs, measured on a desktop PC with one 640×480 page: 15 MB of memory and no
-processor time while idle; about 300 to 450 MB and a tenth to a fifth of one core while a page
-is on air.
+What it costs, measured with one 640×480 page on a desktop PC and on a server with an Intel
+Arc: 15 MB of memory and no processor time while idle; about 300 to 700 MB and a tenth to a
+fifth of one core while a page is on air.
 
 ## Make it a channel
 
@@ -105,7 +105,9 @@ is on air.
 4. Build the channel as usual: a schedule with that one collection and no filler, a playout,
    the channel, and its HD copy.
 
-The guide shows one all-day block with the file's name.
+The guide shows the file's name in blocks of the stream file's `duration`: `24:00:00` gives one
+all-day block, `00:30:00` half-hour blocks. ErsatzTV asks for the stream again at each block's
+end; the page keeps running across it, and a recording across such a boundary showed no gap.
 
 ## When it stops working
 
