@@ -279,6 +279,31 @@ WEB_CHANNELS=192=https://weather.example/?kiosk=true;250=https://cam.example/liv
   value in single quotes (`WEB_CHANNELS='192=https://…?a=1&b=2'`): unquoted, a URL is cut off
   at its first `&` and the channel silently shows its stream.
 
+### Shown inside another page
+
+By default only the viewer itself may show the viewer in a frame
+(`frame-ancestors 'self'`), so a dashboard that embeds it gets a blank box.
+`FRAME_ANCESTORS` in `.env` names the other sites allowed to, as origins
+(scheme, host, optional port, no path) separated by `;` or spaces:
+
+```
+FRAME_ANCESTORS=https://dash.example http://appassets.androidplatform.net
+```
+
+- A site is the address of the page that holds the frame, not of the machine it
+  runs on. An Android app that serves its own pages through WebView's asset
+  loader (PhoneBox's panel, for one) has the origin
+  `http://appassets.androidplatform.net`, whichever device it runs on.
+- Allowing a site lets every page of that site frame the viewer and steer it
+  by what it shows around it. `appassets.androidplatform.net` is shared by
+  every app that uses that loader, so list it only when the viewer cannot be
+  reached from devices you do not control.
+- `*`, other schemes, IPv6 addresses, paths, user names and bad ports are
+  skipped with a line in the container log; the rest still apply. Without
+  the setting the policy is as before.
+- The viewer inside a frame works as in a browser tab; whether it plays
+  sound at once depends on the page holding it (`allow="autoplay"`).
+
 ### Watch beacons
 
 With `TRACKER_URL` set, the viewer tells the [channel tracker](../tracker/README.md) (an optional

@@ -94,6 +94,7 @@ sed -e 's|listen 8080;|listen 127.0.0.1:8410;|' \
     -e "s|\${ERSATZTV_URL}|$ERSATZTV_URL|g" \
     -e "s|\${CSP_FRAME_SRC}|$CSP_FRAME_SRC|g" \
     -e "s|\${CSP_CONNECT_SRC}|$CSP_CONNECT_SRC|g" \
+    -e "s|\${CSP_FRAME_ANCESTORS}|$CSP_FRAME_ANCESTORS|g" \
     -e "s|alias /tmp/retro-tv-config.json;|alias $SETTINGS;|" \
     "$REPO/docker/web/nginx.conf.template" |
     awk '{ line[NR] = $0 }
