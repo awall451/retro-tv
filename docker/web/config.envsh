@@ -6,8 +6,9 @@
 #        config_set <key> <json value>     a top-level key of /config.json
 #        csp_frame  <origin>               adds to the CSP's frame-src
 #        csp_connect <origin>              adds to the CSP's connect-src
+#        csp_ancestor <origin>             adds to the CSP's frame-ancestors
 #  - writes the result to $CONFIG_JSON, which nginx serves at /config.json,
-#  - exports CSP_FRAME_SRC and CSP_CONNECT_SRC, which the nginx template
+#  - exports CSP_FRAME_SRC, CSP_CONNECT_SRC and CSP_FRAME_ANCESTORS, which the nginx template
 #    fills into its Content-Security-Policy (empty when nothing is added).
 #
 # A piece must not exit, must not fail under `set -eu` (bash and busybox sh),
@@ -23,6 +24,7 @@ CONFIG_D=${CONFIG_D:-/etc/retro-tv/config.d}
 CONFIG_JSON=${CONFIG_JSON:-/tmp/retro-tv-config.json}
 CSP_FRAME_SRC=
 CSP_CONNECT_SRC=
+CSP_FRAME_ANCESTORS=
 _config_members=
 
 config_set() {
@@ -34,6 +36,10 @@ csp_frame() {
 }
 csp_connect() {
   case " $CSP_CONNECT_SRC " in *" $1 "*) ;; *) CSP_CONNECT_SRC="$CSP_CONNECT_SRC $1" ;; esac
+}
+
+csp_ancestor() {
+  case " $CSP_FRAME_ANCESTORS " in *" $1 "*) ;; *) CSP_FRAME_ANCESTORS="$CSP_FRAME_ANCESTORS $1" ;; esac
 }
 
 for _config_piece in "$CONFIG_D"/*.sh; do
@@ -48,5 +54,5 @@ else
 fi
 mv -f "$CONFIG_JSON.new" "$CONFIG_JSON"
 unset _config_members _config_piece
-unset -f config_set csp_frame csp_connect
-export CSP_FRAME_SRC CSP_CONNECT_SRC
+unset -f config_set csp_frame csp_connect csp_ancestor
+export CSP_FRAME_SRC CSP_CONNECT_SRC CSP_FRAME_ANCESTORS
